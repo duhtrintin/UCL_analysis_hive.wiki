@@ -42,6 +42,8 @@ GCP - Google Cloud
 
 * Logo após, foi necessário realizar a criação das tabelas no Hive, tabelas essas gerenciadas, atreladas aos dados:
 
+`CREATE DATABASE football_db;`
+
 ```
 CREATE TABLE attacking (
     serial INT,
