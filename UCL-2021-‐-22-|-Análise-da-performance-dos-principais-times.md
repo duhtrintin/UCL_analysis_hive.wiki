@@ -31,14 +31,14 @@ GCP - Google Cloud
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/ac1a8d17-e277-46d5-9311-fe9e6908bf1b)
 
 * Os arquivos foram carregados e armazenados para dentro do sistema de arquivos do Hadoop (HDFS):
-> > > `hdfs dfs -put attacking.csv /user/duh_trintin/datasets`
-`hdfs dfs -put attempts.csv /user/duh_trintin/datasets`
-`hdfs dfs -put defending.csv /user/duh_trintin/datasets`
-`hdfs dfs -put disciplinary.csv /user/duh_trintin/datasets`
-`hdfs dfs -put distributon.csv /user/duh_trintin/datasets`
-`hdfs dfs -put goalkeeping.csv /user/duh_trintin/datasets`
-`hdfs dfs -put goals.csv /user/duh_trintin/datasets`
-`hdfs dfs -put key_stats.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put attacking.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put attempts.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put defending.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put disciplinary.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put distributon.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put goalkeeping.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put goals.csv /user/duh_trintin/datasets`
+  * `hdfs dfs -put key_stats.csv /user/duh_trintin/datasets`
 
 
 ## Análise
