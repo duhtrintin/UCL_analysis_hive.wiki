@@ -68,5 +68,12 @@ LOAD DATA INPATH '/user/duh_trintin/datasets/attacking.csv' INTO TABLE attacking
 Obs.: A fim de não poluir demais a página, só será apresentado o exemplo completo da criação da tabela **attacking**. As demais tabelas estão no repositório, no arquivo: script_trabalho.sql
 
 ## Análise
-### Time com o goleador da competição
+### Time com o goleador mais eficiente
+O goleador da competição da edição da UCL 2021-22 analisada, foi o jogador do Real Madrid, Karim Benzemar, com **15** gols no total. Porém, será que ele foi o mais eficiente? No nosso esquema de dados, temos:
+
+| Coluna 1 | Coluna |
+| --- | --- |
+| Coluna | Célula 1,2 |
+| Célula 2,1 | Célula 2,2 |
+
 
