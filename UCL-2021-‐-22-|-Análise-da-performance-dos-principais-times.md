@@ -71,13 +71,43 @@ Obs.: A fim de não poluir demais a página, só será apresentado o exemplo com
 ### Time com o goleador mais eficiente
 Para aquecer, o goleador da competição da edição da UCL 2021-22 analisada, foi o jogador do Real Madrid, Karim Benzemar, com **15** gols no total. Porém, será que ele foi o mais eficiente? No nosso esquema de dados, temos:
 
+Buscando os 5 maiores artilheiros da competição:
+```
+SELECT g.club, g.player_name, g.goals
+  FROM goals g
+ORDER BY g.goals DESC
+LIMIT 5;
+```
+
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/a81da743-492d-42f8-bd85-8227ebe7e27d)
+
+
 | ATTEMPT | GOALS |
 | --- | --- |
 | total_attempts | goals |
 
-* **total_attempts:** Número absoluto de tentativas de arremates (No gol, fora do gol)
-* **goals:** Número total de gols feitos
+* **total_attempts:** número absoluto de tentativas de arremates (No gol, fora do gol)
+* **goals:** número total de gols feitos
 
-Com apenas esses dois dados, podemos calcular uma média de acerto de cada jogador e selecionar o mais eficiente.
+Com apenas esses dois dados, podemos calcular uma média de acerto de cada um dos cinco jogadores melhores ranqueados no quesito número de gols e selecionar o mais eficiente.
+```
+WITH top_5 as (
+SELECT g.player_name, g.goals
+  FROM goals g
+ORDER BY g.goals DESC
+LIMIT 5)
+SELECT att.player_name, 
+       att.total_attempts, 
+       tp.goals,
+       (CAST(tp.goals AS FLOAT) / att.total_attempts) * 100 AS mean_goals
+  FROM attempts att
+  JOIN top_5 tp ON tp.player_name = att.player_name
+ORDER BY mean_goals desc;
+```
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/eb417949-8122-4c17-b855-4d5c03ada396)
+
+Então temos que nesse ranking de 
+
+
 
 
