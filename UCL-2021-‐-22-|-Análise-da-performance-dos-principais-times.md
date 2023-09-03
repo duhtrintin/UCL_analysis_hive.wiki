@@ -9,6 +9,25 @@ Mas será que o Real Madrid foi realmente o melhor time da competição? A ideia
 ## Fonte
 UCL | Matches & Players Data - https://www.kaggle.com/datasets/azminetoushikwasi/ucl-202122-uefa-champions-league
 
+## Esquema dos dados
+### Arquivos csv
+O dataset possui um conjunto de arquivos no formato **CSV**:
+* attacking.csv
+* attempts.csv
+* defending.csv
+* disciplinary.csv
+* distributon.csv
+* goalkeeping.csv
+* goals.csv
+* key_stats.csv
+
+Cada arquivo desse apresenta diferentes estatísticas, que serão melhor exploradas em tópicos a baixo. 
+
+### Infraestrutura 
+GCP - Google Cloud
+
+Foi criado um cluster no GCP, afim de 
+
 ## Análise
 ### Time com o goleador da competição
 
