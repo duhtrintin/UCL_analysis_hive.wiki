@@ -96,7 +96,8 @@ SELECT g.player_name, g.goals
   FROM goals g
 ORDER BY g.goals DESC
 LIMIT 5)
-SELECT att.player_name, 
+SELECT att.club,
+       att.player_name, 
        att.total_attempts, 
        tp.goals,
        (CAST(tp.goals AS FLOAT) / att.total_attempts) * 100 AS mean_goals
@@ -106,7 +107,9 @@ ORDER BY mean_goals desc;
 ```
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/eb417949-8122-4c17-b855-4d5c03ada396)
 
-Então temos que nesse ranking, o goleador da competição Karim Benzemar ficou apenas no 3º lugar, ficando atrás dos jogadores Lewandowski e Haller. 
+Então temos que nesse ranking, o goleador da competição Karim Benzemar (Real Madrid) ficou apenas no 3º lugar, ficando atrás dos jogadores Lewandowski (Bayer) e Haller (Ajax).
+
+ 
 
 
 
