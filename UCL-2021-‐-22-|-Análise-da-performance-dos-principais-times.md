@@ -170,6 +170,23 @@ ORDER BY resultado DESC;
 
 E sim, o Real Madrid possui em seu plantel, campeão da UCL, os melhores jogadores de defesa.
 
+### Time composto com os melhores jogadores de ataque
+Para poder chegar no resultado, foi necessário colocar peso em alguns dados, exclusivamente pessoal. 
+No nosso esquema de dados, temos:
+
+| DEFENDING | PESO |
+| --- | --- |
+| balls_recovered | 0.5 |
+| tackles| 0.5 |
+| t_won | 1 |
+| t_won | 1 |
+
+| DISCIPLINARY | PESO |
+| --- | --- |
+| fouls_committed | -0.5 |
+| tackles| 0.5 |
+| red | -2 |
+| yellow | -1 |
 
 
 
