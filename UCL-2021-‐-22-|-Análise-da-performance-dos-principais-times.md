@@ -106,7 +106,9 @@ ORDER BY mean_goals desc;
 ```
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/eb417949-8122-4c17-b855-4d5c03ada396)
 
-Então temos que nesse ranking de 
+Então temos que nesse ranking, o goleador da competição Karim Benzemar ficou apenas no 3º lugar, ficando atrás dos jogadores Lewandowski e Haller. 
+
+
 
 
 
