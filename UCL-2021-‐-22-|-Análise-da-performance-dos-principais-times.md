@@ -130,7 +130,45 @@ No nosso esquema de dados, temos:
 | red | -2 |
 | yellow | -1 |
 
+Sendo assim, rodamos o SQL abaixo e obtivemos os primeiros jogadores no ranking de defesa, com Casemiro (Real Madrid) em 1º, seguido por Otamendi (Benfica) em 2º e Fabinho (Liverpool) em 3º.
+
+```
+SELECT club, player_name, sum(pt_br) + sum(pt_tk) + sum(pt_tw) +  sum(pt_fo) + sum(pt_rd) + sum(pt_yw) AS resultado
+  FROM (
+        SELECT dc.club, dc.player_name, cast(0.5 * df.balls_recoverd AS FLOAT) AS pt_br, cast(0.5 * df.tackles AS FLOAT) AS pt_tk, df.t_won AS pt_tw, cast(-0.5 * dc.fouls_committed AS FLOAT) AS pt_fo, (-2 * dc.red) AS pt_rd, (-1 * dc.yellow) AS pt_yw
+          FROM defending df 
+          JOIN disciplinary dc ON dc.player_name = df.player_name
+         WHERE df.position IN ('Midfielder', 'Defender')
+           AND df.match_played > 5
+  ) t
+GROUP BY club, player_name
+ORDER BY resultado DESC;
+```
+
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/f3431732-58e6-4e48-84a9-7fe244382b48)
+
+Mas será que o Real Madrid possui no geral, os melhores jogadores de defesa? Para descobrir rodamos a consulta abaixo:
+
+```
+WITH dados_top_def AS (
+SELECT club, player_name, sum(pt_br) + sum(pt_tk) + sum(pt_tw) +  sum(pt_fo) + sum(pt_rd) + sum(pt_yw) AS resultado
+  FROM (
+        SELECT dc.club, dc.player_name, cast(0.5 * df.balls_recoverd AS FLOAT) AS pt_br, cast(0.5 * df.tackles AS FLOAT) AS pt_tk, df.t_won AS pt_tw, cast(-0.5 * dc.fouls_committed AS FLOAT) as pt_fo, (-2 * dc.red) AS pt_rd, (-1 * dc.yellow) AS pt_yw
+          FROM defending df 
+          JOIN disciplinary dc ON dc.player_name = df.player_name
+         WHERE df.position IN ('Midfielder', 'Defender')
+           AND df.match_played > 5
+  ) t
+GROUP BY club, player_name)
+SELECT club, sum(resultado) as resultado
+  FROM dados_top_def
+GROUP BY club
+ORDER BY resultado DESC;
+```
+
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/badbaaf4-64bf-4ded-a063-cef0f966b6fb)
+
+E sim, o Real Madrid possui em seu plantel, campeão da UCL, os melhores jogadores de defesa.
 
 
 
