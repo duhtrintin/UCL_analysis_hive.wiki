@@ -65,7 +65,7 @@ LOAD DATA INPATH '/user/duh_trintin/datasets/attacking.csv' INTO TABLE attacking
 ```
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/9b0cd2fe-ea15-4688-8461-c3ef887162a8)
 
-Obs.: A fim de não poluir demais a página, só terá o exemplo completo da criação da tabela **attacking**. As demais tabelas estão no repositório, arquivo: script_trabalho.sql
+Obs.: A fim de não poluir demais a página, só será apresentado o exemplo completo da criação da tabela **attacking**. As demais tabelas estão no repositório, no arquivo: script_trabalho.sql
 
 ## Análise
 ### Time com o goleador da competição
