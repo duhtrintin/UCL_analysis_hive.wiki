@@ -21,7 +21,7 @@ O dataset possui um conjunto de arquivos no formato **CSV**:
 * goals.csv
 * key_stats.csv
 
-Cada arquivo desse apresenta diferentes estatísticas, que serão melhor exploradas em tópicos a baixo. 
+Cada arquivo desse apresenta diferentes estatísticas, que serão melhor exploradas em tópicos abaixo. 
 
 ### Infraestrutura 
 GCP - Google Cloud
