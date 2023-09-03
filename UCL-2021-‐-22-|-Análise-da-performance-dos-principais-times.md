@@ -69,10 +69,15 @@ Obs.: A fim de não poluir demais a página, só será apresentado o exemplo com
 
 ## Análise
 ### Time com o goleador mais eficiente
-O goleador da competição da edição da UCL 2021-22 analisada, foi o jogador do Real Madrid, Karim Benzemar, com **15** gols no total. Porém, será que ele foi o mais eficiente? No nosso esquema de dados, temos:
+Para aquecer, o goleador da competição da edição da UCL 2021-22 analisada, foi o jogador do Real Madrid, Karim Benzemar, com **15** gols no total. Porém, será que ele foi o mais eficiente? No nosso esquema de dados, temos:
 
 | ATTEMPT | GOALS |
 | --- | --- |
 | total_attempts | goals |
+
+* **total_attempts:** Número absoluto de tentativas de arremates (No gol, fora do gol)
+* **goals:** Número total de gols feitos
+
+Com apenas esses dois dados, podemos calcular uma média de acerto de cada jogador e selecionar o mais eficiente.
 
 
