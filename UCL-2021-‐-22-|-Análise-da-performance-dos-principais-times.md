@@ -9,4 +9,6 @@ Mas será que o Real Madrid foi realmente o melhor time da competição? A ideia
 ## Fonte
 UCL | Matches & Players Data - https://www.kaggle.com/datasets/azminetoushikwasi/ucl-202122-uefa-champions-league
 
-### 
+## Análise
+### Time com o goleador da competição
+
