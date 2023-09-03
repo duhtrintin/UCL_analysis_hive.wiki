@@ -26,8 +26,13 @@ Cada arquivo desse apresenta diferentes estatísticas, que serão melhor explora
 ### Infraestrutura 
 GCP - Google Cloud
 
-Foi criado um cluster de Nó único (1 mestre, 0 worker) no GCP, afim de apresentarmos o uso do ecossistema Hadoop:
+* Foi criado um cluster de Nó único (1 mestre, 0 worker) no GCP, afim de apresentarmos o uso do ecossistema Hadoop:
+
 ![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/ac1a8d17-e277-46d5-9311-fe9e6908bf1b)
+
+* Os arquivos foram carregados e armazenados para dentro do sistema de arquivos do Hadoop (HDFS):
+
+`hdfs dfs -put attacking.csv /user/duh_trintin/datasets`
 
 
 ## Análise
