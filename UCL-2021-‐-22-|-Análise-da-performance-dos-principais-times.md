@@ -4,7 +4,7 @@ um total de 80 equipes das 54 de 55 associações filiadas a UEFA participaram d
 
 A final foi disputada no Stade de France, em Saint-Denis, França, no dia 28 de maio de 2022. Em uma reedição das finais de 1981 e 2018, o Real Madrid foi campeão pela 14ª vez em sua história ao bater o Liverpool, por 1-0. O gol decisivo foi marcado por Vinícius Junior aos 59 minutos da partida.
 
-Mas será que o Real Madrid foi realmente o melhor time da competição? A ideia desse relatório é fazer uma análise explanatória com os dados obtidos de um dataset no Kaggle (UCL | Matches & Players Data), utilizando o **Hive Hadoop**, afim de levantarmos ideais para mensurar os dados e chegar ao resultado do melhor time da competição.
+Mas será que o Real Madrid foi realmente o melhor time da competição? A ideia desse relatório é fazer uma análise explanatória com os dados obtidos de um dataset no Kaggle (UCL | Matches & Players Data), utilizando o ecossistema **Hadoop** e principalmente o **Hive**, afim de levantarmos ideais para mensurar os dados e chegar ao resultado do melhor time da competição.
 
 ## Fonte
 UCL | Matches & Players Data - https://www.kaggle.com/datasets/azminetoushikwasi/ucl-202122-uefa-champions-league
