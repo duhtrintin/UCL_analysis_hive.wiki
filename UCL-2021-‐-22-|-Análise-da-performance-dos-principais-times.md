@@ -26,7 +26,9 @@ Cada arquivo desse apresenta diferentes estatísticas, que serão melhor explora
 ### Infraestrutura 
 GCP - Google Cloud
 
-Foi criado um cluster no GCP, afim de 
+Foi criado um cluster de Nó único (1 mestre, 0 worker) no GCP, afim de apresentarmos o uso do ecossistema Hadoop:
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/ac1a8d17-e277-46d5-9311-fe9e6908bf1b)
+
 
 ## Análise
 ### Time com o goleador da competição
