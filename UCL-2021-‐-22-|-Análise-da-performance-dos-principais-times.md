@@ -174,20 +174,63 @@ E sim, o Real Madrid possui em seu plantel, campeão da UCL, os melhores jogador
 Para poder chegar no resultado, foi necessário colocar peso em alguns dados, exclusivamente pessoal. 
 No nosso esquema de dados, temos:
 
-| DEFENDING | PESO |
+| ATTACKING | PESO |
 | --- | --- |
-| balls_recovered | 0.5 |
-| tackles| 0.5 |
-| t_won | 1 |
-| t_won | 1 |
+| assists | 2 |
+| offsides | -0.5 |
 
-| DISCIPLINARY | PESO |
+| ATTEMPTS | PESO |
 | --- | --- |
-| fouls_committed | -0.5 |
-| tackles| 0.5 |
-| red | -2 |
-| yellow | -1 |
+| total_attempts | 0.5 |
+| on_target | 1 |
 
+| GOALS | PESO |
+| --- | --- |
+| goals | 3 |
 
+Sendo assim, rodamos o SQL abaixo e obtivemos os primeiros jogadores no ranking de defesa, com Benzema (Real Madrid) em 1º, seguido por Lewandowski (Bayer) em 2º e Salah (Liverpool) em 3º.
+
+```
+SELECT club, 
+       player_name,
+       sum(pt_ass) + sum(pt_off) + sum(pt_att) + sum(pt_ont) + sum(pt_gol) AS resultado 
+  FROM (
+        SELECT atk.club, atk.player_name, (2 * atk.assists) AS pt_ass, cast(-0.5 * atk.offsides AS FLOAT) AS pt_off, cast(0.5 * att.total_attempts AS FLOAT) AS pt_att, att.on_target AS pt_ont, (3 * g.goals) AS pt_gol
+          FROM attacking atk 
+          JOIN attempts att on att.player_name = atk.player_name 
+          JOIN goals g on g.player_name = att.player_name
+         WHERE atk.position in ('Midfielder', 'Forward')
+           AND atk.match_played > 5
+  ) t
+GROUP BY club, player_name
+ORDER BY resultado DESC;
+```
+
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/5d82539e-05e6-4799-beab-4576bbbaf891)
+
+Mas uma vez, um jogador do Real Madrid se mantém na ponta do ranking. Mas será que o Real Madrid possui no geral, os melhores jogadores de ataque? Para descobrir rodamos a consulta abaixo:
+
+```
+WITH dados_top_atk AS (
+    SELECT club, 
+        player_name,
+        sum(pt_ass) + sum(pt_off) + sum(pt_att) + sum(pt_ont) + sum(pt_gol) AS resultado 
+    FROM (
+          SELECT atk.club, atk.player_name, (2 * atk.assists) AS pt_ass, cast(-0.5 * atk.offsides AS FLOAT) AS pt_off, cast(0.5 * att.total_attempts AS FLOAT) as pt_att, att.on_target AS pt_ont, (3 * g.goals) AS pt_gol
+            FROM attacking atk 
+            JOIN attempts att ON att.player_name = atk.player_name 
+            JOIN goals g ON g.player_name = att.player_name
+           WHERE atk.position IN ('Midfielder', 'Forward')
+             AND atk.match_played > 5
+    ) t
+    GROUP BY club, player_name)
+SELECT club, sum(resultado) AS resultado
+  FROM dados_top_atk 
+GROUP BY club 
+ORDER BY resultado DESC;
+```
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/a079e495-67b6-491c-8bc1-5b85c221e0f9)
+
+E dessa vez não, o Real Madrid não possui em seu plantel, campeão da UCL, os melhores jogadores de ataque. Segundo o resultado da query o posto de 1º lugar foi para o Bayer, sendo que o Real Madrid ficou apenas n0 4º lugar.
 
 
