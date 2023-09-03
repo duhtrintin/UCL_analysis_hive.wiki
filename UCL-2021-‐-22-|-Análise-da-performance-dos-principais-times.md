@@ -112,7 +112,25 @@ ORDER BY mean_goals desc;
 Então temos que nesse ranking, o goleador da competição Karim Benzemar (Real Madrid) ficou apenas no 3º lugar, ficando atrás dos jogadores Lewandowski (Bayer) e Haller (Ajax).
 
  
+### Time composto com os melhores jogadores de defesa
+Para poder chegar no resultado, foi necessário colocar peso em alguns dados, exclusivamente pessoal. 
+No nosso esquema de dados, temos:
 
+| DEFENDING | PESO |
+| --- | --- |
+| balls_recovered | 0.5 |
+| tackles| 0.5 |
+| t_won | 1 |
+| t_won | 1 |
+
+| DISCIPLINARY | PESO |
+| --- | --- |
+| fouls_committed | -0.5 |
+| tackles| 0.5 |
+| red | -2 |
+| yellow | -1 |
+
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/f3431732-58e6-4e48-84a9-7fe244382b48)
 
 
 
