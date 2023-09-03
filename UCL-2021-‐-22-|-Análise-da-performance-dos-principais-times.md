@@ -40,6 +40,32 @@ GCP - Google Cloud
   * `hdfs dfs -put goals.csv /user/duh_trintin/datasets`
   * `hdfs dfs -put key_stats.csv /user/duh_trintin/datasets`
 
+* Logo após, foi necessário realizar a criação das tabelas no Hive, tabelas essas gerenciadas, atreladas aos dados:
+
+```
+CREATE TABLE attacking (
+    serial INT,
+    player_name STRING,
+    club STRING,
+    position STRING,
+    assists INT,
+    corner_taken INT,
+    offsides INT,
+    dribbles INT,
+    match_played INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+TBLPROPERTIES ("skip.header.line.count"="1");
+```
+
+```
+LOAD DATA INPATH '/user/duh_trintin/datasets/attacking.csv' INTO TABLE attacking;
+```
+![image](https://github.com/duhtrintin/UCL_analysis_hive/assets/424026/9b0cd2fe-ea15-4688-8461-c3ef887162a8)
+
+
 
 ## Análise
 ### Time com o goleador da competição
