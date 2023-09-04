@@ -234,6 +234,6 @@ ORDER BY resultado DESC;
 E dessa vez não, o Real Madrid não possui em seu plantel, campeão da UCL, os melhores jogadores de ataque. Segundo o resultado da query o posto de 1º lugar foi para o Bayer, sendo que o Real Madrid ficou apenas n0 4º lugar.
 
 ## Próximos passos
-Esta foi uma breve análise, mais para demonstrar o uso do ecossistema Hadoop e o uso do Hive. Porém, devido ao número de informações disponíveis nos datasets, poderia ser feita diversas novas análises, como por exemplo, verificar se existe uma correlação entre o número de gols marcados por um jogador e o número de assistências que ele fez. Também podemos verificar se existe uma correlação entre o número de faltas cometidas por um jogador e o número de cartões amarelos ou vermelhos que ele recebeu.
+Esta foi uma breve análise, mais para demonstrar o uso do ecossistema Hadoop, mais especificamente o uso do Hive. Porém, devido ao número de informações disponíveis nos datasets, poderia ser feita diversas novas análises, como por exemplo, verificar se existe uma correlação entre o número de gols marcados por um jogador e o número de assistências que ele fez. Também podemos verificar se existe uma correlação entre o número de faltas cometidas por um jogador e o número de cartões amarelos ou vermelhos que ele recebeu.
 
 
